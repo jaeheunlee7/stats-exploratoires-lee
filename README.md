@@ -12,9 +12,9 @@
 
 Qui émet le CO₂ dans le monde, et pourquoi ? Trois questions de départ, sur l'année 2022 :
 
-1. Les pays où le PIB par habitant est le plus élevé émettent-ils plus de CO₂ par habitant, et le lien est-il proportionnel ?
-2. Les émissions par habitant diffèrent-elles selon la région du monde, et entre les « pays les moins avancés » (ONU) et les autres ?
-3. La production d'électricité est-elle majoritairement fossile partout, ou cela dépend-il de la région ? Une électricité plus renouvelable va-t-elle avec moins de CO₂ par habitant ?
+1. **Richesse** : le CO₂ par habitant augmente-t-il proportionnellement au PIB par habitant ?
+2. **Pays les moins avancés** : les pays les moins avancés (ONU) émettent-ils moins de CO₂ par habitant que les autres pays, et de combien ?
+3. **Électricité** : la part d'électricité d'origine fossile dépend-elle de la région du monde, et une électricité plus renouvelable va-t-elle avec moins de CO₂ par habitant à richesse comparable ?
 
 Une quatrième question, facultative, suit l'évolution depuis 1990, l'année de référence du protocole de Kyoto.
 
@@ -49,7 +49,7 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook lit 
 
 ## Résultats clés
 
-1. **La richesse est le premier facteur des émissions par habitant.** Spearman ρ = 0,90 entre PIB par habitant et CO₂ par habitant (153 pays, p ≈ 10⁻⁵⁵). La médiane du CO₂ par habitant passe de 0,3 t pour le quart des pays le plus pauvre à 7,3 t pour le quart le plus riche.
+1. **La richesse est le premier facteur des émissions par habitant.** Spearman ρ = 0,90 entre PIB par habitant et CO₂ par habitant (153 pays, p ≈ 10⁻⁵⁵). Le lien est compatible avec la proportionnalité : la pente log-log vaut 1,05 (IC à 95 % : 0,98 à 1,13). La médiane du CO₂ par habitant passe de 0,3 t pour le quart des pays le plus pauvre à 7,3 t pour le quart le plus riche.
 2. **Les pays les moins avancés émettent 13 fois moins par habitant** que les autres (moyennes géométriques de 0,28 t contre 3,68 t ; test de Welch sur le log, p ≈ 10⁻²⁵, d de Cohen = 2,8). Ils abritent 14 % de l'humanité mais émettent 1,1 % du CO₂.
 3. **Le mix électrique dépend de la région, et la richesse masque l'effet des renouvelables.** 78 % des pays d'Asie et d'Océanie ont une électricité majoritairement fossile, contre 37 % en Europe (khi-deux p = 0,0003, V de Cramér = 0,34). Une électricité plus renouvelable va avec moins de CO₂ chez les pays à revenu moyen et élevé (ρ = −0,58 et −0,62), presque pas chez les pays pauvres (ρ = −0,13), qui émettent peu parce qu'ils consomment peu d'énergie.
 4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (22,2 → 37,4 milliards de tonnes) : −41 % par habitant en Europe, +130 % en Asie et Océanie, l'Afrique stable à 1 t. Aucune des six années de baisse n'est due à une politique climatique (ex-URSS, crises financières, Covid).
