@@ -16,7 +16,7 @@ Qui émet le CO₂ dans le monde, et pourquoi ? Trois questions de départ, sur 
 2. **Pays les moins avancés** : les pays les moins avancés (ONU) émettent-ils moins de CO₂ par habitant que les autres pays, et de combien ?
 3. **Électricité** : la part d'électricité d'origine fossile dépend-elle de la région du monde, et une électricité plus renouvelable va-t-elle avec moins de CO₂ par habitant à richesse comparable ?
 
-Une quatrième question, facultative, suit l'évolution depuis 1990, l'année de référence du protocole de Kyoto.
+Une quatrième question suit l'évolution depuis 1990, l'année de référence du protocole de Kyoto.
 
 ## Jeu de données
 
