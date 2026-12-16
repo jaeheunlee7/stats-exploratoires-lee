@@ -224,7 +224,7 @@ def frise_historique():
     for annee in range(1985, 2030, 5):
         ax_d.text(annee, -0.07, str(annee), ha="center", va="top", fontsize=8, color=INK_2)
     # Concentration atmosphérique moyenne (NOAA, Mauna Loa) : quelques repères
-    ppm = [(1990, 354), (2000, 369), (2010, 390), (2020, 414), (2024, 425)]
+    ppm = [(1990, 354), (2000, 370), (2010, 390), (2020, 414), (2024, 425)]
     for annee, valeur in ppm:
         ax_d.text(annee, 1.55, f"{valeur} ppm", ha="center", fontsize=9, color="#a0620a", fontweight="bold")
     ax_d.text(1985.2, 1.55, "CO₂ dans l'air :", fontsize=9, color="#a0620a", va="center")

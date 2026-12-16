@@ -97,6 +97,7 @@ J'ai utilisé **Claude (Anthropic)**, un assistant IA. À partir des consignes d
 ## Sources
 
 - **Données :** Our World in Data. *CO₂ and Greenhouse Gas Emissions dataset* et *Energy dataset*. https://github.com/owid/co2-data ; https://github.com/owid/energy-data. Licence CC BY 4.0.
+- **Photos de la guerre du Golfe (partie 1.5) :** NASA, photo STS037-152-91, domaine public ; EdJF, « Kuwaiti Oil Well Fire », licence CC BY-SA 4.0 (Wikimedia Commons). Faits : GulfLINK (Département de la Défense des États-Unis), *Oil Well Fires*.
 - **Faits utilisés dans les schémas :** facteurs d'émission par défaut du GIEC (*2006 IPCC Guidelines*, vol. 2, chap. 1) ; concentrations de CO₂ de la NOAA (Mauna Loa) ; incertitudes du *Global Carbon Budget*.
 - **Code :** modèle du cours [thiagolefebure/stats-exploratoires-modele](https://github.com/thiagolefebure/stats-exploratoires-modele) ; aucun code copié d'un site ou d'un tutoriel ; assistant IA déclaré ci-dessus.
 
