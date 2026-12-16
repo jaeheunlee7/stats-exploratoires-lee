@@ -1,70 +1,103 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Plus riches, plus émetteurs ? Le CO₂ des pays du monde, 1990–2024
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Jae Heun Lee (seul) · Statistiques exploratoires, HETIC · décembre 2026
 
-# Titre de votre projet
+**Jeu de données :** `co2_energie`, émissions de CO₂ et énergie par pays ([fiche](catalogue/co2_energie/FICHE.md))
 
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
+![Plus un pays est riche, plus il émet par habitant](figures/06_pib_co2.png)
 
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+*Lecture : chaque bulle est un pays en 2022 (taille = population). En échelle log-log, le nuage est presque une droite de pente 1,05 : un pays 10 fois plus riche émet en moyenne 11 fois plus de CO₂ par habitant. Les pays au-dessus de la droite (Qatar, Kazakhstan, Mongolie) brûlent du pétrole, du gaz ou du charbon ; ceux en dessous (Suisse, Suède, France, Paraguay) produisent leur électricité avec l'hydraulique ou le nucléaire.*
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Qui émet le CO₂ dans le monde, et pourquoi ? Trois questions de départ, sur l'année 2022 :
+
+1. Les pays où le PIB par habitant est le plus élevé émettent-ils plus de CO₂ par habitant, et le lien est-il proportionnel ?
+2. Les émissions par habitant diffèrent-elles selon la région du monde, et entre les « pays les moins avancés » (ONU) et les autres ?
+3. La production d'électricité est-elle majoritairement fossile partout, ou cela dépend-il de la région ? Une électricité plus renouvelable va-t-elle avec moins de CO₂ par habitant ?
+
+Une quatrième question, facultative, suit l'évolution depuis 1990, l'année de référence du protocole de Kyoto.
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Our World in Data (dépôts `co2-data` et `energy-data`, licence CC BY 4.0), à partir du Global Carbon Budget, du Maddison Project, de l'Energy Institute et d'Ember. Une ligne = un pays et une année : 7 805 lignes (223 pays × 35 années, 1990–2024). Les émissions sont des **estimations** calculées à partir des statistiques d'énergie, comptées sur le territoire où le combustible est brûlé.
+
+Après la préparation, il reste **5 565 lignes : 159 pays d'au moins un million d'habitants × 35 années**. Les tests portent sur l'année 2022 (159 pays), dernière année où le PIB est connu.
+
+## Le contexte en schémas
+
+Le notebook commence par expliquer le phénomène physique et l'histoire, avec des schémas dessinés pour le projet ([`scripts/make_context_figures.py`](scripts/make_context_figures.py)).
+
+| L'effet de serre | Du carbone au CO₂ |
+|---|---|
+| ![Effet de serre](figures/contexte/effet_de_serre.png) | ![Combustion](figures/contexte/combustion.png) |
+
+![Frise historique : science du climat et diplomatie](figures/contexte/frise_historique.png)
+
+![L'identité de Kaya](figures/contexte/kaya.png)
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/jaeheunlee7/stats-exploratoires-lee.git
+cd stats-exploratoires-lee
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook lit `catalogue/co2_energie/donnees.csv` et écrit ses figures dans `figures/`. Les schémas de contexte se régénèrent avec `python scripts/make_context_figures.py`.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **La richesse est le premier facteur des émissions par habitant.** Spearman ρ = 0,90 entre PIB par habitant et CO₂ par habitant (153 pays, p ≈ 10⁻⁵⁵). La médiane du CO₂ par habitant passe de 0,3 t pour le quart des pays le plus pauvre à 7,3 t pour le quart le plus riche.
+2. **Les pays les moins avancés émettent 13 fois moins par habitant** que les autres (moyennes géométriques de 0,28 t contre 3,68 t ; test de Welch sur le log, p ≈ 10⁻²⁵, d de Cohen = 2,8). Ils abritent 14 % de l'humanité mais émettent 1,1 % du CO₂.
+3. **Le mix électrique dépend de la région, et la richesse masque l'effet des renouvelables.** 78 % des pays d'Asie et d'Océanie ont une électricité majoritairement fossile, contre 37 % en Europe (khi-deux p = 0,0003, V de Cramér = 0,34). Une électricité plus renouvelable va avec moins de CO₂ chez les pays à revenu moyen et élevé (ρ = −0,58 et −0,62), presque pas chez les pays pauvres (ρ = −0,13), qui émettent peu parce qu'ils consomment peu d'énergie.
+4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (22,2 → 37,4 milliards de tonnes) : −41 % par habitant en Europe, +130 % en Asie et Océanie, l'Afrique stable à 1 t. Aucune des six années de baisse n'est due à une politique climatique (ex-URSS, crises financières, Covid).
 
-1. 
-2. 
-3. 
+![CO₂ par habitant, par région et pour six grands pays](figures/09_evolution_regions_pays.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
+*Lecture : l'Europe (11,1 → 6,5 t) et les Amériques (9,2 → 6,9 t) baissent, l'Asie et l'Océanie montent (2,1 → 4,9 t). La Chine (8,7 t en 2024) émet désormais plus par habitant que l'Allemagne, le Royaume-Uni et la France ; les États-Unis restent de loin les plus hauts.*
 
-*Lecture de la figure.*
+| Variable confondante : la richesse | Décomposition de Kaya, 1990 → 2022 |
+|---|---|
+| ![Renouvelables et CO₂ par tiers de richesse](figures/10_confusion_richesse.png) | ![Kaya](figures/12_kaya.png) |
+
+## Ce que contient le notebook
+
+[`notebooks/analyse.ipynb`](notebooks/analyse.ipynb), exécuté, en sept parties. Chaque tableau et chaque graphique est suivi d'une cellule « Ce que cela nous dit ».
+
+| Partie | Méthodes | En plus des consignes |
+|---|---|---|
+| 0. Présentation | source, licence, mode de collecte, unité, population, dictionnaire, questions | schémas : effet de serre, combustion, frise historique, identité de Kaya |
+| 1. Préparation | types, valeurs manquantes, doublons, valeurs aberrantes, champ de l'étude, bilan des lignes | carte des valeurs manquantes, le pic du Koweït en 1991 (puits incendiés) |
+| 2. Quantitatives | position, dispersion, forme, histogrammes, boîtes, règle de Tukey, Q-Q plots | transformation log, « pays moyen » contre « humain moyen » |
+| 3. Qualitatives | effectifs, fréquences, mode, modalités rares (Océanie regroupée) | fréquence des pays contre part de la population |
+| 4. Croisements | région × CO₂ (η²), PIB × CO₂ (Pearson, Spearman, quartiles), région × mix (profils), évolution, variable confondante | concentration (Lorenz, Gini), découplage PIB / CO₂, décomposition de Kaya |
+| 5. Tests | Student (Welch), khi-deux, corrélation de Spearman, avec H₀, conditions, p-valeur, taille de l'effet | test par permutation comparé à Welch, simulation de la variabilité d'une moyenne |
+| 6. Conclusion | réponses chiffrées, cinq limites | pistes pour aller plus loin |
 
 ## Limites
 
-- 
-- 
+- **Émissions territoriales, pas empreinte de consommation** : les biens fabriqués en Asie et consommés en Europe comptent pour l'Asie, ce qui flatte la baisse européenne.
+- **Corrélation n'est pas causalité** : le lien richesse–CO₂ passe par l'énergie et se mêle à des variables absentes du fichier (climat, densité, ressources fossiles, structure de l'économie).
+- **Biais de sélection** : les pays de moins d'un million d'habitants sont exclus, et 6 pays pauvres ou en guerre n'ont pas de PIB. L'unité est le pays : aucune conclusion ne vaut pour les individus.
+- **Une seule année pour les tests** (2022, rebond d'après Covid et crise de l'énergie), sur un quasi-recensement des pays plutôt qu'un échantillon aléatoire.
+- **Des données estimées** : CO₂ fossile seulement (ni méthane ni déforestation), part des renouvelables limitée à l'électricité, seuil de 50 % pour le mix électrique choisi par moi.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet réalisé seul : Jae Heun Lee, pour toutes les parties du notebook, les schémas et le README.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé **Claude (Anthropic)**, un assistant IA. À partir des consignes du projet et du modèle du cours, il a écrit le code du notebook et du script des schémas, proposé la structure de l'analyse et les ajouts (décomposition de Kaya, découplage, test par permutation, simulation), et rédigé une première version des interprétations à partir des résultats obtenus.
+
+*(À compléter : ce que j'ai relu, vérifié, modifié ou réécrit moi-même.)*
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- **Données :** Our World in Data. *CO₂ and Greenhouse Gas Emissions dataset* et *Energy dataset*. https://github.com/owid/co2-data ; https://github.com/owid/energy-data. Licence CC BY 4.0.
+- **Faits utilisés dans les schémas :** facteurs d'émission par défaut du GIEC (*2006 IPCC Guidelines*, vol. 2, chap. 1) ; concentrations de CO₂ de la NOAA (Mauna Loa) ; incertitudes du *Global Carbon Budget*.
+- **Code :** modèle du cours [thiagolefebure/stats-exploratoires-modele](https://github.com/thiagolefebure/stats-exploratoires-modele) ; aucun code copié d'un site ou d'un tutoriel ; assistant IA déclaré ci-dessus.
+
+**Outils :** Python · pandas · NumPy · Matplotlib · seaborn · SciPy · statsmodels
