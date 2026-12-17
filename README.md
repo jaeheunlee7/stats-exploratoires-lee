@@ -49,10 +49,10 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook lit 
 
 ## Résultats clés
 
-1. **La richesse est le premier facteur des émissions par habitant.** Spearman ρ = 0,90 entre PIB par habitant et CO₂ par habitant (153 pays, p ≈ 10⁻⁵⁵). Le lien est compatible avec la proportionnalité : la pente log-log vaut 1,05 (IC à 95 % : 0,98 à 1,13). La médiane du CO₂ par habitant passe de 0,3 t pour le quart des pays le plus pauvre à 7,3 t pour le quart le plus riche.
-2. **Les pays les moins avancés émettent 13 fois moins par habitant** que les autres (moyennes géométriques de 0,28 t contre 3,68 t ; test de Welch sur le log, p ≈ 10⁻²⁵, d de Cohen = 2,8). Ils abritent 14 % de l'humanité mais émettent 1,1 % du CO₂.
-3. **Le mix électrique dépend de la région, et la richesse masque l'effet des renouvelables.** 78 % des pays d'Asie et d'Océanie ont une électricité majoritairement fossile, contre 37 % en Europe (khi-deux p = 0,0003, V de Cramér = 0,34). Une électricité plus renouvelable va avec moins de CO₂ chez les pays à revenu moyen et élevé (ρ = −0,58 et −0,62), presque pas chez les pays pauvres (ρ = −0,13), qui émettent peu parce qu'ils consomment peu d'énergie.
-4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (22,2 → 37,4 milliards de tonnes) : −41 % par habitant en Europe, +130 % en Asie et Océanie, l'Afrique stable à 1 t. Aucune des six années de baisse n'est due à une politique climatique (ex-URSS, crises financières, Covid).
+1. **La richesse est le premier facteur des émissions par habitant.** Quand le PIB par habitant double, le CO₂ par habitant double aussi (×2,1 ; pente log-log de 1,05, IC à 95 % : 0,98 à 1,13). La corrélation est très forte : Spearman ρ = 0,90 sur 153 pays (p ≈ 10⁻⁵⁵). Le quart des pays le plus pauvre émet une médiane de 0,3 t de CO₂ par habitant, le quart le plus riche 7,3 t.
+2. **Les pays les moins avancés émettent 13 fois moins par habitant que les autres.** Leur moyenne géométrique est de 0,28 t, contre 3,68 t (test de Welch sur le log, p ≈ 10⁻²⁵, d de Cohen = 2,8). Ils abritent 14 % de l'humanité mais n'émettent que 1,1 % du CO₂.
+3. **Le mix électrique dépend de la région, et la richesse masque l'effet des renouvelables.** 78 % des pays d'Asie et d'Océanie ont une électricité majoritairement fossile, contre 37 % en Europe (khi-deux p = 0,0003, V de Cramér = 0,34). Plus d'électricité renouvelable va avec moins de CO₂ chez les pays à revenu moyen et élevé (ρ = −0,58 et −0,62). Chez les pays pauvres, le lien disparaît presque (ρ = −0,13) : ils émettent peu parce qu'ils consomment peu d'énergie.
+4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (de 22,2 à 37,4 milliards de tonnes). Par habitant, l'Europe baisse de 41 % et l'Asie-Océanie monte de 130 %. L'Afrique reste stable à 1 t. Les six années de baisse viennent toutes d'une crise (ex-URSS, crises financières, Covid), aucune d'une politique climatique.
 
 ![CO₂ par habitant, par région et pour six grands pays](figures/09_evolution_regions_pays.png)
 
@@ -108,6 +108,7 @@ J'ai utilisé **Claude (Anthropic)**, un assistant IA, tout au long du projet.
 
 - **Données :** Our World in Data. *CO₂ and Greenhouse Gas Emissions dataset* et *Energy dataset*. https://github.com/owid/co2-data ; https://github.com/owid/energy-data. Licence CC BY 4.0.
 - **Photos de la guerre du Golfe (partie 1.5) :** NASA, photo STS037-152-91, domaine public ; EdJF, « Kuwaiti Oil Well Fire », licence CC BY-SA 4.0 (Wikimedia Commons). Faits : GulfLINK (Département de la Défense des États-Unis), *Oil Well Fires*.
+- **Bannière d'Electricity Maps (fin du notebook) :** dépôt open source [electricitymaps-contrib](https://github.com/electricitymaps/electricitymaps-contrib), licence AGPL-3.0. Electricity Maps est une marque d'Electricity Maps ApS ; ce projet n'y est pas affilié.
 - **Faits utilisés dans les schémas :** facteurs d'émission par défaut du GIEC (*2006 IPCC Guidelines*, vol. 2, chap. 1) ; concentrations de CO₂ de la NOAA (Mauna Loa) ; incertitudes du *Global Carbon Budget*.
 - **Code :** modèle du cours [thiagolefebure/stats-exploratoires-modele](https://github.com/thiagolefebure/stats-exploratoires-modele) ; aucun code copié d'un site ou d'un tutoriel ; assistant IA déclaré ci-dessus.
 
