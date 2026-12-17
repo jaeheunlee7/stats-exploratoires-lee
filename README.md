@@ -90,9 +90,19 @@ Projet réalisé seul : Jae Heun Lee, pour toutes les parties du notebook, les s
 
 ## Usage de l'IA
 
-J'ai utilisé **Claude (Anthropic)**, un assistant IA. À partir des consignes du projet et du modèle du cours, il a écrit le code du notebook et du script des schémas, proposé la structure de l'analyse et les ajouts (décomposition de Kaya, découplage, test par permutation, simulation), et rédigé une première version des interprétations à partir des résultats obtenus.
+J'ai utilisé **Claude (Anthropic)**, un assistant IA, tout au long du projet.
 
-*(À compléter : ce que j'ai relu, vérifié, modifié ou réécrit moi-même.)*
+**Ce que l'IA a fait**
+- **Le squelette et le code** : à partir du notebook modèle fourni par l'enseignant et des consignes du projet, l'IA a construit la structure de l'analyse et écrit le code du notebook et du script des schémas. Elle a aussi proposé les ajouts (décomposition de Kaya, découplage, test par permutation, simulation).
+- **Les interprétations** : elle m'a aidé à les rédiger et à les approfondir, en me signalant des détails que j'aurais pu manquer.
+- **Le contexte** : elle m'a aidé à chercher les photos et les éléments historiques et statistiques, comme les puits de pétrole en feu du Koweït en 1991.
+
+**Ce que j'ai fait moi-même**
+- **Les questions de départ**, écrites à la main, par curiosité, par culture générale et grâce à mes études préalables du sujet : j'ai travaillé dans le secteur de l'énergie.
+- **La relecture et les corrections** : j'ai corrigé des erreurs d'écriture et des erreurs de compréhension de l'IA.
+- **Le choix du contexte** : j'ai décidé quelles photos et quels faits historiques et statistiques ajouter, pour raconter une histoire autour des chiffres.
+- **La compréhension des méthodes** : je me suis fait expliquer chaque notion (asymétrie, Shapiro-Wilk, η², Gini, chaque test) avec des exemples simples, et j'ai fait ajouter ces explications au notebook.
+- **La vérification des chiffres** : j'ai exigé que chaque chiffre cité dans le texte soit calculé dans une cellule de code ou appuyé par une source.
 
 ## Sources
 
