@@ -6,7 +6,7 @@
 
 ![Plus un pays est riche, plus il émet par habitant](figures/06_pib_co2.png)
 
-*Lecture : chaque bulle est un pays en 2022 (taille = population). En échelle log-log, le nuage est presque une droite de pente 1,05 : un pays 10 fois plus riche émet en moyenne 11 fois plus de CO₂ par habitant. Les pays au-dessus de la droite (Qatar, Kazakhstan, Mongolie) brûlent du pétrole, du gaz ou du charbon ; ceux en dessous (Suisse, Suède, France, Paraguay) produisent leur électricité avec l'hydraulique ou le nucléaire.*
+*Lecture : chaque bulle est un pays en 2022 (taille = population). En échelle log-log, le nuage est presque une droite de pente 1,05 : un pays 10 fois plus riche émet en moyenne 11 fois plus de CO₂ par habitant. Les pays au-dessus de la droite (Trinité-et-Tobago, Kazakhstan, Mongolie) brûlent du pétrole, du gaz ou du charbon. Le Qatar, record de CO₂ par habitant, est presque sur la droite : sa richesse suffit à expliquer ses émissions. Ceux en dessous (Suisse, Suède, France, Paraguay) produisent leur électricité avec l'hydraulique ou le nucléaire.*
 
 ## Question
 
@@ -52,7 +52,7 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook lit 
 1. **La richesse est le premier facteur des émissions par habitant.** Quand le PIB par habitant double, le CO₂ par habitant double aussi (×2,1 ; pente log-log de 1,05, IC à 95 % : 0,98 à 1,13). La corrélation est très forte : Spearman ρ = 0,90 sur 153 pays (p ≈ 10⁻⁵⁵). Le quart des pays le plus pauvre émet une médiane de 0,3 t de CO₂ par habitant, le quart le plus riche 7,3 t.
 2. **Les pays les moins avancés émettent 13 fois moins par habitant que les autres.** Leur moyenne géométrique est de 0,28 t, contre 3,68 t (test de Welch sur le log, p ≈ 10⁻²⁵, d de Cohen = 2,8). Ils abritent 14 % de l'humanité mais n'émettent que 1,1 % du CO₂.
 3. **Le mix électrique dépend de la région, et la richesse masque l'effet des renouvelables.** 78 % des pays d'Asie et d'Océanie ont une électricité majoritairement fossile, contre 37 % en Europe (khi-deux p = 0,0003, V de Cramér = 0,34). Plus d'électricité renouvelable va avec moins de CO₂ chez les pays à revenu moyen et élevé (ρ = −0,58 et −0,62). Chez les pays pauvres, le lien disparaît presque (ρ = −0,13) : ils émettent peu parce qu'ils consomment peu d'énergie.
-4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (de 22,2 à 37,4 milliards de tonnes). Par habitant, l'Europe baisse de 41 % et l'Asie-Océanie monte de 130 %. L'Afrique reste stable à 1 t. Les six années de baisse viennent toutes d'une crise (ex-URSS, crises financières, Covid), aucune d'une politique climatique.
+4. **Depuis 1990, les émissions des 159 pays ont augmenté de 69 %** (de 22,2 à 37,4 milliards de tonnes). Par habitant, l'Europe baisse de 41 % et l'Asie-Océanie monte de 130 %. L'Afrique reste stable à 1 t. Sur les six années de baisse, quatre viennent d'une crise (ex-URSS, crise asiatique, crise financière, Covid) et deux du recul du charbon chinois (2015 et 2016). Aucune ne vient clairement d'une politique climatique.
 
 ![CO₂ par habitant, par région et pour six grands pays](figures/09_evolution_regions_pays.png)
 
